@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zap-Gor | Tienda de Zapatos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Zap-Gor</div>
+        <nav class="nav-menu">
+            <a href="#catalogo">Caballeros</a>
+            <a href="#catalogo">Damas</a>
+            <a href="#catalogo">Nuevos Modelos</a>
+        </nav>
+        <div class="cart-icon-container" id="cart-icon">
+            <span class="cart-text">Mi Carrito</span>
+            <div class="cart-badge" id="cart-count">0</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="catalog-section" id="catalogo">
+            <h2>Catálogo de Zapatos Exclusivos</h2>
+            <div class="products-grid" id="products-container">
+                </div>
+        </section>
+
+        <div class="modal" id="cart-modal">
+            <div class="modal-content animate-fade">
+                <span class="close-btn" id="close-cart">&times;</span>
+                <h3>Tu Carrito</h3>
+                <div id="cart-items-container">
+                    </div>
+                <div class="cart-total-box">
+                    <span>Total:</span>
+                    <span id="cart-total-price">$0.00</span>
+                </div>
+                <button class="btn-primary" id="btn-proceed-checkout" disabled>Proceder al pago</button>
+            </div>
+        </div>
+
+        <div class="modal" id="checkout-modal">
+            <div class="modal-content checkout-content animate-fade">
+                <span class="close-btn" id="close-checkout">&times;</span>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-line"></div>
+                    <div class="progress-step active" data-step="1"><span>1</span><p>Resumen</p></div>
+                    <div class="progress-step" data-step="2"><span>2</span><p>Datos</p></div>
+                    <div class="progress-step" data-step="3"><span>3</span><p>Método</p></div>
+                    <div class="progress-step" data-step="4"><span>4</span><p>Confirmación</p></div>
+                </div>
+
+                <form id="checkout-form" novalidate>
+                    
+                    <div class="checkout-step-panel active" id="step-panel-1">
+                        <h4>Paso 1: Resumen del pedido</h4>
+                        <div id="checkout-summary-list"></div>
+                        <div class="summary-total">Total a pagar: <span id="checkout-total-val">$0.00</span></div>
+                        <div class="step-buttons">
+                            <button type="button" class="btn-primary" onclick="nextStep()">Siguiente &rarr;</button>
+                        </div>
+                    </div>
+
+                    <div class="checkout-step-panel" id="step-panel-2">
+                        <h4>Paso 2: Datos del receptor</h4>
+                        <div class="form-group">
+                            <label for="client-name">Nombre completo:</label>
+                            <input type="text" id="client-name" placeholder="Ej. Juan Pérez">
+                            <span class="error-msg" id="err-name">El nombre debe tener mínimo 3 caracteres.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-email">Correo electrónico:</label>
+                            <input type="email" id="client-email" placeholder="correo@ejemplo.com">
+                            <span class="error-msg" id="err-email">Ingresa un correo válido con @ y punto.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-address">Dirección de envío:</label>
+                            <input type="text" id="client-address" placeholder="Calle, Número, Colonia">
+                            <span class="error-msg" id="err-address">La dirección no puede estar vacía.</span>
+                        </div>
+                        <div class="step-buttons">
+                            <button type="button" class="btn-secondary" onclick="prevStep()">&larr; Atrás</button>
+                            <button type="button" class="btn-primary" onclick="nextStep()">Siguiente &rarr;</button>
+                        </div>
+                    </div>
+
+                    <div class="checkout-step-panel" id="step-panel-3">
+                        <h4>Paso 3: Selecciona el método de pago</h4>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="payment-method" id="pay-card" value="Tarjeta de crédito" checked>
+                                Tarjeta de Crédito
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="payment-method" id="pay-check" value="Cuenta de cheques">
+                                Cuenta de Cheques
+                            </label>
+                        </div>
+
+                        <div id="card-fields-wrapper">
+                            <div class="form-group">
+                                <label for="card-number">Número de Tarjeta:</label>
+                                <input type="text" id="card-number" placeholder="1234 5678 1234 5678" maxlength="16">
+                                <span class="error-msg" id="err-card">Ingresa los 16 dígitos de la tarjeta.</span>
+                            </div>
+                            <div class="form-flex">
+                                <div class="form-group">
+                                    <label for="card-expiry">Vencimiento:</label>
+                                    <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5">
+                                    <span class="error-msg" id="err-expiry">Requerido (MM/AA).</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvv">CVV:</label>
+                                    <input type="password" id="card-cvv" placeholder="123" maxlength="3">
+                                    <span class="error-msg" id="err-cvv">3 dígitos.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-buttons">
+                            <button type="button" class="btn-secondary" onclick="prevStep()">&larr; Atrás</button>
+                            <button type="button" class="btn-primary" onclick="nextStep()">Siguiente &rarr;</button>
+                        </div>
+                    </div>
+
+                    <div class="checkout-step-panel" id="step-panel-4">
+                        <h4>Paso 4: Confirmación de transferencia</h4>
+                        <div class="final-review-box">
+                            <h5>Resumen de Compra</h5>
+                            <div id="final-products-review"></div>
+                            <hr>
+                            <p><strong>Receptor:</strong> <span id="review-name"></span></p>
+                            <p><strong>Contacto:</strong> <span id="review-email"></span></p>
+                            <p><strong>Destino:</strong> <span id="review-address"></span></p>
+                            <p><strong>Método de pago:</strong> <span id="review-method"></span></p>
+                            <h4 class="summary-total">Total a transferir: <span id="review-total"></span></h4>
+                        </div>
+                        <div class="step-buttons">
+                            <button type="button" class="btn-secondary" onclick="prevStep()">&larr; Atrás</button>
+                            <button type="button" class="btn-success" id="btn-confirm-order">Confirmar Transferencia</button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Zap-Gor. Todos los derechos reservados.</p>
+        <div class="footer-links">
+            <a href="#">Términos de Servicio</a> | <a href="#">Facebook</a> | <a href="#">Instagram</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
